@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="Serengeti.Connectivity/Serengeti.Connectivity.csproj" />
+  <Project Path="Serengeti.Core/Serengeti.Core.csproj" />
+  <Project Path="Serengeti.Persistence/Serengeti.Persistence.csproj" />
+  <Project Path="Serengeti.Tests/Serengeti.Tests.csproj" />
+  <Project Path="Serengeti.WPF/Serengeti.WPF.csproj" />
+</Solution>
