@@ -1,7 +1,9 @@
-﻿using System;
+﻿using Serengeti.Core.Bank1Core;
+using Serengeti.Core.MarketAccess;
+using Serengeti.Core.PreTrade.MarketData;
+using System;
 using System.Collections.Generic;
 using System.Text;
-using Serengeti.Core.MarketAccess;
 
 
 namespace Serengeti.Connectivity.Simulation
@@ -42,6 +44,66 @@ namespace Serengeti.Connectivity.Simulation
             return Task.CompletedTask;
         }
 
+        public Task SubscribeAsync(Instrument instrument, CancellationToken cancellationToken) 
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+            
+            if (!IsConnected)
+            {
+                throw new InvalidOperationException("You need to etablished marketplace connection ");
+            }
+            
+            if(instrument == null)
+            {
+                throw new ArgumentNullException(nameof(instrument));
+            }
 
+            _subscriptions.Add(instrument.Isin);
+            return Task.CompletedTask;
+        }
+
+        public Task UnsubscribeAsync(Instrument instrument, CancellationToken cancellationToken)
+        {
+
+            cancellationToken.ThrowIfCancellationRequested();
+
+            if (!IsConnected)
+            {
+                throw new InvalidOperationException("None marketplace connection ");
+            }
+
+            if (instrument == null)
+            {
+                throw new ArgumentNullException(nameof(instrument));
+            }
+
+            _subscriptions.Remove(instrument.Isin);
+            return Task.CompletedTask;
+        }
+
+        public event Action<MarketDataSnapshot>? MarketDataReceived;
+        
+
+
+        public void PublishMarketData(MarketDataSnapshot market) 
+        {
+            if (market == null)
+            {
+                throw new ArgumentNullException(nameof(market));
+            }
+            if (!IsConnected)
+            {
+                throw new InvalidOperationException(nameof(market));
+            }
+            if(market.MarketplaceID != MarketplaceID)
+            {
+                throw new ArgumentException("You need the same marketplace ");
+            }
+            if (_subscriptions.Contains(market.Instrument.Isin))
+            {
+                MarketDataReceived?.Invoke(market);
+            }
+
+        }
     }
 }

@@ -16,6 +16,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\Serengeti.Core\Serengeti.Core.csproj" />
+    <ProjectReference Include="..\Serengeti.Connectivity\Serengeti.Connectivity.csproj" />
   </ItemGroup>
 
   <ItemGroup>
