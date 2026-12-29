@@ -11,12 +11,13 @@ namespace Serengeti.Core.PreTrade.Pricing.FairValue
         public MidPriceModel()
         {
         }
-        public decimal Calculate(MarketDataSnapshot market)
+        public decimal Calculate(PricingContext context)
         {
-            if(market == null)
+            if(context == null)
             {
-                throw new ArgumentNullException(nameof(market));
+                throw new ArgumentNullException(nameof(context));
             }
+            MarketDataSnapshot market = context.Market;
             if (!market.BestBid.HasValue)
             {
                 throw new ArgumentException("invalid Bid");

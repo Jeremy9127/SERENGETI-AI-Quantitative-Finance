@@ -7,6 +7,6 @@ namespace Serengeti.Core.PreTrade.Pricing.FairValue
 {
     public interface IFairValueModel
     {
-        public decimal Calculate(MarketDataSnapshot market);
+        decimal Calculate(PricingContext context);
     }
 }
