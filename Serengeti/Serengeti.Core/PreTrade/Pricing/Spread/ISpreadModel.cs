@@ -4,7 +4,9 @@ using System.Text;
 
 namespace Serengeti.Core.PreTrade.Pricing.Spread
 {
-    internal class ISpreadModel
+    public interface ISpreadModel
     {
+        public decimal Calculate(decimal fairValue, PricingContext context);
+        
     }
 }
